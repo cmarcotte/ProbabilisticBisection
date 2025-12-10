@@ -29,17 +29,17 @@ function main()
 
    zl = lines!(axs[1], _xr, ZZ.(_xr; p=1.0), color=:black, linewidth=2, label="E[Z(x; p)] = Z(x; p = 1)")
 
-   f = SparseDistribution{Float64}([a, b])
+   f = SparseDistribution([a, b])
 
    stairs!(axs[2], f.x[begin+1:end], f.y; step=:pre, linewidth=1, color=clist[1], label="f(x)")
    stairs!(axs[2], f.x[begin:end-1], f.y; step=:post, linewidth=1, color=clist[1], label="f(x)")
    n = 1
-   x = PBA.median(f)
-   while !PBA.converged(f, x; reltol=1e-3, abstol=0.0) && n < N
-      x = PBA.median(f)
+   x = probabilisticBisection.median(f)
+   while !probabilisticBisection.converged(f, x; reltol=1e-3, abstol=0.0) && n < N
+      x = probabilisticBisection.median(f)
       z = ZZ(x)
       scatter!(axs[1], x, z, color=:black, label="Z(x; p)")
-      PBA.update!(f, p, x, z)
+      probabilisticBisection.update!(f, p, x, z)
       n += 1
       stairs!(axs[2], f.x[begin+1:end], f.y; step=:pre, linewidth=1 + (n / N), color=clist[n], label=((n == N) ? "f(x | x_n)" : nothing))
       stairs!(axs[2], f.x[begin:end-1], f.y; step=:post, linewidth=1 + (n / N), color=clist[n], label=((n == N) ? "f(x | x_n)" : nothing))
