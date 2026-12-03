@@ -1,19 +1,34 @@
 name = "ProbabilisticBisection"
 uuid = "b5070372-cb8e-4794-a866-e260982f6ebc"
-authors = ["Christopher Marcotte <christopher.marcotte@durham.ac.uk>"]
 version = "0.1.0"
+authors = ["Christopher Marcotte <christopher.marcotte@durham.ac.uk>"]
 
 [deps]
+CommonSolve = "38540f10-b2f7-11e9-35d8-d573e4eb0ff2"
+GLMakie = "e9467ef8-e4e7-5192-8a1a-b1aee30e663a"
+IntervalSets = "8197267c-284f-5f27-9208-e0e47529a953"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
 
 [weakdeps]
+Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
 
 [extensions]
+ProbabilisticBisectionMakieExt = "Makie"
 
 [compat]
-Test = "1.11.0"
+CommonSolve = "0.2"
+GLMakie = "0.13.17"
+IntervalSets = "0.7"
+Makie = "0.24"
+Random = "1"
+Statistics = "1"
+Test = "1"
+julia = "1.11"
 
 [extras]
+Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
-test = ["Test"]
+test = ["Makie", "Test"]
